@@ -1,0 +1,6 @@
+{
+  "name": "Lumina Chat",
+  "description": "Un compagnon IA élégant et intelligent pour discuter et explorer des idées.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

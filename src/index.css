@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-brand-primary: #0071e3;
+  --color-brand-secondary: #5e5ce6;
+  --color-bg-dark: #000000;
+  --color-bg-card: #1c1c1e;
+  --radius-apple: 1.25rem;
+}
+
+@layer base {
+  body {
+    @apply bg-[#000000] text-white antialiased selection:bg-brand-primary/30;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+    letter-spacing: -0.011em;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-2xl border border-white/5;
+  }
+
+  .markdown-body {
+    @apply prose prose-invert prose-sm max-w-none prose-p:leading-relaxed prose-pre:bg-black/50 prose-pre:border prose-pre:border-white/10 prose-code:text-brand-primary;
+  }
+  
+  .markdown-body p {
+    @apply mb-2 last:mb-0;
+  }
+  
+  .markdown-body code {
+    @apply bg-white/10 px-1 py-0.5 rounded text-[13px] font-mono;
+  }
+  
+  .markdown-body pre {
+    @apply p-4 rounded-2xl my-3 overflow-x-auto;
+  }
+
+  /* Apple-style range slider */
+  input[type='range'] {
+    @apply accent-brand-primary h-1 rounded-full bg-white/20 appearance-none cursor-pointer;
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    @apply appearance-none w-4 h-4 rounded-full bg-white shadow-lg;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/20 rounded-full hover:bg-white/30 transition-colors;
+  }
+}
